@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>背景索引 · 每日讀經</title>
-<link rel="stylesheet" href="css/style.css?v=2026-11">
-<script src="data/months.js?v=2026-11"></script>
-<script src="js/common.js?v=2026-11b"></script>
+<link rel="stylesheet" href="css/style.css?v=2026-12">
+<script src="data/months.js?v=2026-12"></script>
+<script src="js/common.js?v=2026-12"></script>
 </head>
 <body>
 <div id="nav-slot"></div>
@@ -33,7 +33,7 @@ boot("bg").then(() => {
   document.title = `背景索引 · ${PLAN.label}`;
   document.getElementById("kicker").textContent = `背景索引 · ${PLAN.label}`;
   document.getElementById("sub").innerHTML =
-    `把 ${PLAN.days.length} 天 ${PLAN.days.length * 2} 章裡「不解釋就容易讀過去或讀錯」的<b>歷史事件、地理位置、人物身分與文化風俗</b>集中在一頁。
+    `把 ${PLAN.days.length} 天 ${totalChapters()} 章裡「不解釋就容易讀過去或讀錯」的<b>歷史事件、地理位置、人物身分與文化風俗</b>集中在一頁。
      可依類別篩選;點日期回到當天的完整內容。標示 ↗ 的條目可連到
      <a href="${SITES.hub}" target="_blank" rel="noopener">聖經歷史地理人物工具</a>作延伸。`;
   document.getElementById("filters").innerHTML = KINDS.map(([k, label]) => {

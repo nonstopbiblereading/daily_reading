@@ -138,4 +138,12 @@ const TAG_LABEL = { person:"人物", place:"地理", history:"歷史", custom:"�
 function getDay(n) { return PLAN.days.find(x => x.d === Number(n)); }
 function weekday(n) { return new Date(monthYear(), monthNum() - 1, n).getDay(); }
 function md(n) { return `${monthNum()}/${n}`; }
+// 每天幾章:從經文出處的「；」數出來(12 月每天一章,其他月份兩章)
+function chaptersOf(day) { return day.ref.split("；").length; }
+function totalChapters() { return PLAN.days.reduce((n, d) => n + chaptersOf(d), 0); }
+function perDayLabel() {
+  const counts = [...new Set(PLAN.days.map(chaptersOf))];
+  if (counts.length !== 1) return "每日讀經";
+  return "每天" + ({ 1: "一", 2: "兩", 3: "三" }[counts[0]] || counts[0]) + "章";
+}
 const WD = ["日", "一", "二", "三", "四", "五", "六"];

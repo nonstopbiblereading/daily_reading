@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>每日讀經 · 每天兩章</title>
-<link rel="stylesheet" href="css/style.css?v=2026-11">
-<script src="data/months.js?v=2026-11"></script>
-<script src="js/common.js?v=2026-11b"></script>
+<title>每日讀經</title>
+<link rel="stylesheet" href="css/style.css?v=2026-12">
+<script src="data/months.js?v=2026-12"></script>
+<script src="js/common.js?v=2026-12"></script>
 </head>
 <body>
 <div id="nav-slot"></div>
@@ -56,12 +56,12 @@
 boot("home").then(() => {
   const M = monthNum();
   document.title = `每日讀經 · ${PLAN.label}`;
-  document.getElementById("kicker").textContent = `${MONTH_KEY.replace("-", " / ")} · 每天兩章`;
+  document.getElementById("kicker").textContent = `${MONTH_KEY.replace("-", " / ")} · ${perDayLabel()}`;
   document.getElementById("ttl").textContent = PLAN.title;
   document.getElementById("sub").textContent = PLAN.sub;
   document.getElementById("cal-label").textContent = `${M} 月讀經表`;
   document.getElementById("st-days").textContent = PLAN.days.length;
-  document.getElementById("st-ch").textContent = PLAN.days.length * 2;
+  document.getElementById("st-ch").textContent = totalChapters();
   document.getElementById("st-bg").textContent =
     PLAN.days.reduce((n, d) => n + (d.bg ? d.bg.length : 0), 0);
   document.getElementById("outline").innerHTML = (PLAN.outline || [])
