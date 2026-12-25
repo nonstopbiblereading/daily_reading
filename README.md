@@ -84,7 +84,7 @@ link:{ href:"abraham:",              label:"看亞伯拉罕的旅程與應許" }
 link:{ href:"exodus:",               label:"看出埃及主題的路線與西奈山" }
 ```
 
-站台代號對應表定義在 [`js/common.js`](js/common.js) 的 `SITES`(`hub` / `paul` / `jesus` / `abraham` / `exodus`),要換網域只需改那一處。
+站台代號對應表定義在 [`js/common.js`](js/common.js) 的 `SITES`(`hub` / `paul` / `jesus` / `abraham` / `exodus` / `genealogy` / `temple`),要換網域只需改那一處。
 
 ## 檔案結構
 
