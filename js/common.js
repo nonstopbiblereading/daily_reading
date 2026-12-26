@@ -140,12 +140,19 @@ const TAG_LABEL = { person:"人物", place:"地理", history:"歷史", custom:"�
 function getDay(n) { return PLAN.days.find(x => x.d === Number(n)); }
 function weekday(n) { return new Date(monthYear(), monthNum() - 1, n).getDay(); }
 function md(n) { return `${monthNum()}/${n}`; }
-// 每天幾章:從經文出處的「；」數出來(12 月每天一章,其他月份兩章)
-function chaptersOf(day) { return day.ref.split("；").length; }
+// 每天幾章:從經文出處算。「；」分段,每段一章;「創世記 1-3」是三章;
+// 帶冒號的是節數範圍(詩篇 119:97–112),仍算一章。
+function chaptersOf(day) {
+  return day.ref.split("；").reduce((n, seg) => {
+    const m = seg.includes(":") ? null : seg.match(/(\d+)\s*[-–]\s*(\d+)/);
+    return n + (m ? m[2] - m[1] + 1 : 1);
+  }, 0);
+}
 function totalChapters() { return PLAN.days.reduce((n, d) => n + chaptersOf(d), 0); }
 function perDayLabel() {
-  const counts = [...new Set(PLAN.days.map(chaptersOf))];
-  if (counts.length !== 1) return "每日讀經";
-  return "每天" + ({ 1: "一", 2: "兩", 3: "三" }[counts[0]] || counts[0]) + "章";
+  const counts = PLAN.days.map(chaptersOf);
+  const lo = Math.min(...counts), hi = Math.max(...counts);
+  const zh = n => ["零", "一", "兩", "三", "四", "五", "六"][n] || n;
+  return `每天${zh(lo)}${hi > lo ? "至" + zh(hi) : ""}章`;
 }
 const WD = ["日", "一", "二", "三", "四", "五", "六"];
